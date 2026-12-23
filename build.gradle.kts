@@ -4,5 +4,6 @@ plugins {
   alias(libs.plugins.kotlin.compose) apply false
   alias(libs.plugins.google.devtools.ksp) apply false
   alias(libs.plugins.secrets) apply false
-  alias(libs.plugins.google.services) apply false
+  // Unused: app is 100% offline with Room SQLite (no Firebase usage).
+  // alias(libs.plugins.google.services) apply false
 }
