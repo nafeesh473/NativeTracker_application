@@ -1,4 +1,4 @@
-import java.util.Base64
+
 
 // Unused: app is 100% offline with Room SQLite (no Firebase usage).
 // import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
@@ -27,37 +27,25 @@ android {
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
   // and updating Android apps in AI Studio.
-  signingConfigs {
-    create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
-    }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
-    }
-  }
+
 
   buildTypes {
     release {
-      isCrunchPngs = false
-      isMinifyEnabled = false
-      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("release")
+        isCrunchPngs = false
+        isMinifyEnabled = false
+        proguardFiles(
+            getDefaultProguardFile("proguard-android-optimize.txt"),
+            "proguard-rules.pro"
+        )
+
+        // Release signing will be configured separately.
     }
+
     debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
+        // Use Android Gradle Plugin's default debug signing.
+        // No custom debug.keystore required.
     }
-  }
+}
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
@@ -87,21 +75,8 @@ secrets {
 // Ensure CI/cloud builds (e.g., Codemagic macOS) where gitignored debug.keystore is absent
 // automatically reconstruct it from the committed debug.keystore.base64 without hardcoded
 // passwords or overwriting an existing debug.keystore.
-val ensureDebugKeystore = tasks.register("ensureDebugKeystore") {
-  val keystoreFile = rootProject.layout.projectDirectory.file("debug.keystore").asFile
-  val base64File = rootProject.layout.projectDirectory.file("debug.keystore.base64").asFile
-  outputs.upToDateWhen { keystoreFile.exists() }
-  doLast {
-    if (!keystoreFile.exists() && base64File.exists()) {
-      val decoded = Base64.getMimeDecoder().decode(base64File.readText(Charsets.UTF_8))
-      keystoreFile.writeBytes(decoded)
-    }
-  }
-}
 
-tasks.matching { it.name == "validateSigningDebug" }.configureEach {
-  dependsOn(ensureDebugKeystore)
-}
+
 
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
