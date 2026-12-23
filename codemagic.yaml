@@ -1,22 +1,15 @@
+
 workflows:
-  android-debug:
-    name: MyTarget Android Debug (macOS)
-    instance_type: mac_mini_m2
+  mytarget-android:
+    name: MyTarget Android APK
     max_build_duration: 60
-    environment:
-      java: 21
+    instance_type: mac_mini_m2
+
     scripts:
-      - name: Restore debug keystore if missing
-        script: |
-          if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
-            base64 --decode debug.keystore.base64 > debug.keystore 2>/dev/null \
-              || base64 -D -i debug.keystore.base64 -o debug.keystore
-          fi
-      - name: Ensure gradlew is executable
-        script: chmod +x gradlew
       - name: Build Debug APK
         script: |
-          ./gradlew clean
+          chmod +x gradlew
           ./gradlew :app:assembleDebug
+
     artifacts:
       - app/build/outputs/apk/debug/*.apk
