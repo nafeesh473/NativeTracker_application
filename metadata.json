@@ -1,0 +1,6 @@
+{
+  "name": "MyTarget",
+  "description": "Offline goal tracker, daily task manager, and habit challenge planner with calendar, progress reports, and JSON backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">MyTarget</string>
+    <string name="tagline">Plan Your Day. Track Your Goals. Achieve More.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_targets">Targets</string>
+    <string name="nav_challenges">Challenges</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_reports">Reports</string>
+    <string name="notification_channel_name">Daily Reminders</string>
+    <string name="notification_channel_desc">Optional daily goal and task reminders from MyTarget</string>
+    <string name="notification_title">Time to check MyTarget</string>
+    <string name="notification_body">Review your daily tasks and keep your targets moving forward.</string>
+    <string name="cd_add_target">Add new target</string>
+    <string name="cd_add_task">Add new task</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_empty_illustration">Goal planner notebook illustration</string>
+    <string name="cd_reports">Open achievements and reports</string>
+    <string name="cd_search_clear">Clear search</string>
+    <string name="cd_prev_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
+    <string name="cd_prev_year">Previous year</string>
+    <string name="cd_next_year">Next year</string>
+</resources>
